@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login</title>
+
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', path='css/auth.css') }}">
+
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="background">
+
+
+    <div class="login-card">
+
+
+        <!-- Back to Register -->
+
+        <a href="/register" class="back">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+        </a>
+
+
+
+        <h2>
+            Login
+        </h2>
+
+
+
+        <form id="loginForm">
+
+
+
+            <!-- Username -->
+
+            <div class="input-box">
+
+                <span>
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                <input 
+                    type="text"
+                    id="username"
+                    placeholder="Username or Email"
+                    required>
+
+            </div>
+
+
+
+
+
+            <!-- Password -->
+
+            <div class="input-box">
+
+                <span>
+                    <i class="fa-solid fa-lock"></i>
+                </span>
+
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Password"
+                    required>
+
+
+            </div>
+
+
+
+
+
+            <button type="submit" id="loginBtn">
+
+                LOGIN
+
+            </button>
+
+
+
+        </form>
+
+
+
+
+
+        <p class="signup">
+
+            Don't have an account?
+
+            <a href="/register">
+                Register
+            </a>
+
+
+        </p>
+
+
+
+        <p id="message"></p>
+
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+document
+.getElementById("loginForm")
+.addEventListener(
+"submit",
+async function(event){
+
+
+    event.preventDefault();
+
+
+
+    const username =
+        document.getElementById("username")
+        .value.trim();
+
+
+
+    const password =
+        document.getElementById("password")
+        .value;
+
+
+
+    const message =
+        document.getElementById("message");
+
+
+
+    const button =
+        document.getElementById("loginBtn");
+
+
+
+    message.textContent = "";
+
+    button.disabled = true;
+
+    button.textContent = "Logging in...";
+
+
+
+    try{
+
+
+        const response =
+        await fetch("/auth/login",{
+
+
+            method:"POST",
+
+
+            headers:{
+
+                "Content-Type":"application/json"
+
+            },
+
+
+            body:JSON.stringify({
+
+                username:username,
+
+                password:password
+
+            })
+
+
+        });
+
+
+
+
+        let data = {};
+
+
+
+        try{
+
+            data = await response.json();
+
+        }
+
+        catch(e){
+
+            data={};
+
+        }
+
+
+
+
+        if(response.ok){
+
+
+
+            if(data.access_token){
+
+
+                localStorage.setItem(
+                    "access_token",
+                    data.access_token
+                );
+
+
+            }
+
+
+
+
+            if(data.refresh_token){
+
+
+                localStorage.setItem(
+                    "refresh_token",
+                    data.refresh_token
+                );
+
+
+            }
+
+
+
+
+            message.style.color="green";
+
+
+            message.textContent =
+            "Login successful! Redirecting...";
+
+
+
+
+            setTimeout(()=>{
+
+
+                window.location.href="/dashboard";
+
+
+            },1000);
+
+
+
+
+        }
+
+
+        else{
+
+
+            message.style.color="red";
+
+
+            message.textContent =
+            data.detail ||
+            "Invalid username or password";
+
+
+        }
+
+
+
+
+    }
+
+
+    catch(error){
+
+
+
+        console.error(error);
+
+
+
+        message.style.color="red";
+
+
+        message.textContent =
+        "Unable to connect to server.";
+
+
+
+    }
+
+
+
+    finally{
+
+
+        button.disabled=false;
+
+
+        button.textContent="LOGIN";
+
+
+    }
+
+
+
+});
+
+
+</script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,610 @@
+/* =========================================
+   TODO DASHBOARD CSS
+========================================= */
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #f5f7fa,
+        #e8edf5,
+        #ffffff
+    );
+    color: #333;
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+    width: 100%;
+    min-height: 70px;
+
+    background: linear-gradient(
+        90deg,
+        #2563eb,
+        #1e40af
+    );
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 40px;
+
+    color: white;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+}
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* =========================================
+   MENU
+========================================= */
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: .3s;
+}
+
+.menu a:hover {
+    background: white;
+    color: #2563eb;
+}
+
+/* =========================================
+   LOGOUT BUTTON
+========================================= */
+
+.menu button {
+    padding: 10px 15px;
+
+    border: 1px solid rgba(255,255,255,.5);
+
+    background: transparent;
+
+    color: white;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.menu button:hover {
+    background: white;
+    color: #2563eb;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.container {
+
+    width: 92%;
+    max-width: 1100px;
+
+    margin: 40px auto;
+
+    padding: 35px;
+
+    background: rgba(255,255,255,.95);
+
+    border-radius: 20px;
+
+    box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #666;
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.container input,
+.container select {
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-bottom: 15px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+
+    transition: .3s;
+}
+
+.container input:focus,
+.container select:focus {
+
+    outline: none;
+
+    border-color: #2563eb;
+
+    box-shadow: 0 0 8px rgba(37,99,235,.2);
+}
+
+/* =========================================
+   BUTTON GROUP
+========================================= */
+
+.button-group {
+
+    display: grid;
+
+    grid-template-columns: repeat(5,1fr);
+
+    gap: 12px;
+
+    margin: 20px 0;
+}
+
+.button-group button {
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    color: rgb(255, 253, 253);
+
+    font-size: 15px;
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.button-group button:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 18px rgba(0,0,0,.15);
+}
+
+.button-group button:nth-child(1){
+    background:#4f46e5;
+}
+
+.button-group button:nth-child(2){
+    background:#f59e0b;
+}
+
+.button-group button:nth-child(3){
+    background:#06b6d4;
+}
+
+.button-group button:nth-child(4){
+    background:#10b981;
+}
+
+.button-group button:nth-child(5){
+    background:#ef4444;
+}
+
+/* =========================================
+   HEADINGS
+========================================= */
+
+.pending-heading{
+
+    margin:25px 0 15px;
+
+    padding:12px 18px;
+
+    border-left:6px solid #f59e0b;
+
+    border-radius:10px;
+
+    background:#fff8e7;
+
+    color:#b45309;
+}
+
+.completed-heading{
+
+    margin:25px 0 15px;
+
+    padding:12px 18px;
+
+    border-left:6px solid #10b981;
+
+    border-radius:10px;
+
+    background:#ecfdf5;
+
+    color:#15803d;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    overflow:hidden;
+
+    border-radius:12px;
+
+    background:white;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+table th{
+
+    background:#1e3a8a;
+
+    color:white;
+
+    padding:15px;
+}
+
+table td{
+
+    padding:15px;
+
+    text-align:center;
+
+    border-bottom:1px solid #eeeeee;
+}
+
+table tr:nth-child(even){
+    background:#f9fafb;
+}
+
+table tr:hover{
+    background:#eef6ff;
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+/* =========================================
+   PROFESSIONAL ACTION BUTTONS
+========================================= */
+
+.action-btn {
+
+    width: 42px;
+
+    height: 38px;
+
+    padding: 0;
+
+    margin: 3px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    color: #c64444;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+
+}
+
+
+/* EDIT BUTTON */
+
+.action-btn.edit {
+
+    background: #2563eb;
+
+}
+
+
+.action-btn.edit:hover {
+
+    background: #1d4ed8;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 12px
+        rgba(37, 99, 235, 0.35);
+
+}
+
+
+/* DELETE BUTTON */
+
+.action-btn.delete {
+
+    background: #dc2626;
+
+}
+
+
+.action-btn.delete:hover {
+
+    background: #b91c1c;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 12px
+        rgba(220, 38, 38, 0.35);
+
+}
+
+
+/* CLICK EFFECT */
+
+.action-btn:active {
+
+    transform: scale(0.95);
+
+}
+
+.action-btn:hover{
+    transform:scale(1.05);
+}
+
+.edit{
+    background:#2563eb;
+}
+
+.delete{
+    background:#ef4444;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.pending {
+
+    background: #fff7ed;
+
+    color: #ea580c;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-weight: 600;
+
+    display: inline-block;
+
+}
+
+
+.completed {
+
+    background: #f0fdf4;
+
+    color: #16a34a;
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-weight: 600;
+
+    display: inline-block;
+
+}
+/* =========================================
+   STATUS BADGES
+========================================= */
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.pending {
+
+    background: #fff7ed;
+
+    color: #ea580c; /* Orange */
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-weight: 600;
+
+    display: inline-block;
+
+}
+
+
+.completed {
+
+    background: #f0fdf4;
+
+    color: #16a34a; /* Green */
+
+    padding: 6px 12px;
+
+    border-radius: 20px;
+
+    font-weight: 600;
+
+    display: inline-block;
+
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer{
+
+    margin-top:40px;
+
+    background:linear-gradient(
+        90deg,
+        #2563eb,
+        #1e40af
+    );
+
+    color:white;
+
+    text-align:center;
+
+    padding:18px;
+}
+
+/* =========================================
+   HR
+========================================= */
+
+hr{
+
+    margin:25px 0;
+
+    border:none;
+
+    border-top:1px solid #ddd;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:900px){
+
+    .button-group{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:768px){
+
+    .navbar{
+
+        flex-direction:column;
+
+        padding:20px;
+
+        gap:15px;
+    }
+
+    .menu{
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+    }
+
+    .button-group{
+
+        grid-template-columns:1fr;
+    }
+
+    .container{
+
+        width:95%;
+
+        padding:20px;
+    }
+
+    table{
+
+        display:block;
+
+        overflow-x:auto;
+
+        white-space:nowrap;
+    }
+
+}
+
+@media(max-width:480px){
+
+    .logo{
+        font-size:20px;
+    }
+
+    .menu a{
+
+        font-size:13px;
+
+        padding:6px 10px;
+    }
+
+    .container{
+
+        margin:20px auto;
+
+        padding:18px;
+    }
+
+}

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Create Account</title>
+
+
+<!-- Authentication CSS -->
+
+<link rel="stylesheet"
+      href="{{ url_for('static', path='css/auth.css') }}">
+
+
+<!-- Font Awesome -->
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+       <i class="fa-solid fa-list-check"></i>
+
+        ToDo 
+
+    </div>
+
+
+    <div class="nav-buttons">
+
+       <a href="/register" class="home-btn">
+    Home
+</a>
+
+
+        <a href="/login" class="login-btn">
+
+            Login
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= REGISTER SECTION ================= -->
+
+
+<div class="background register-container">
+
+
+    <div class="login-card">
+
+
+
+
+
+        <!-- Heading -->
+
+        <h2>
+
+            <i class="fa-solid fa-user-plus"></i>
+
+            Create Account
+
+        </h2>
+
+
+
+        <!-- Registration Form -->
+
+        <form id="registerForm">
+
+
+            <!-- Username -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-user"></i>
+
+
+                <input
+
+                    type="text"
+
+                    id="username"
+
+                    placeholder="Username"
+
+                    required
+
+                >
+
+            </div>
+
+
+
+
+            <!-- Email -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-envelope"></i>
+
+
+                <input
+
+                    type="email"
+
+                    id="email"
+
+                    placeholder="Email"
+
+                    required
+
+                >
+
+            </div>
+
+
+
+
+            <!-- Password -->
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+
+                <input
+
+                    type="password"
+
+                    id="password"
+
+                    placeholder="Password"
+
+                    required
+
+                >
+
+            </div>
+
+
+
+
+            <!-- Register Button -->
+
+            <button type="submit">
+
+
+                <i class="fa-solid fa-user-plus"></i>
+
+
+                REGISTER
+
+
+            </button>
+
+
+        </form>
+
+
+
+
+        <!-- Message -->
+
+        <p id="message"></p>
+
+
+
+
+        <!-- Login Link -->
+
+        <p class="signup">
+
+
+            Already have an account?
+
+
+            <a href="/login">
+
+                Login
+
+            </a>
+
+
+        </p>
+
+
+
+    </div>
+
+
+</div>
+
+
+
+
+
+<script>
+
+
+// =========================================
+// REGISTRATION
+// =========================================
+
+
+document
+    .getElementById("registerForm")
+    .addEventListener(
+        "submit",
+        async function(event) {
+
+
+            event.preventDefault();
+
+
+
+            const username =
+                document
+                .getElementById("username")
+                .value
+                .trim();
+
+
+
+            const email =
+                document
+                .getElementById("email")
+                .value
+                .trim();
+
+
+
+            const password =
+                document
+                .getElementById("password")
+                .value;
+
+
+
+            const message =
+                document
+                .getElementById("message");
+
+
+
+            message.textContent = "";
+
+
+
+
+            if (
+                !username ||
+                !email ||
+                !password
+            ) {
+
+
+                message.style.color = "red";
+
+
+                message.textContent =
+                    "Please fill in all fields.";
+
+
+                return;
+
+
+            }
+
+
+
+
+            try {
+
+
+
+                const response =
+                    await fetch(
+                        "/auth/register",
+                        {
+
+
+                            method: "POST",
+
+
+                            headers: {
+
+
+                                "Content-Type":
+                                "application/json"
+
+
+                            },
+
+
+                            body:
+                            JSON.stringify(
+                                {
+
+
+                                    username:
+                                    username,
+
+
+                                    email:
+                                    email,
+
+
+                                    password:
+                                    password
+
+
+                                }
+                            )
+
+
+                        }
+                    );
+
+
+
+
+
+                const data =
+                    await response.json();
+
+
+
+
+
+                if(response.ok) {
+
+
+
+                    message.style.color =
+                        "#16a34a";
+
+
+
+                    message.textContent =
+                        "Registration successful! Redirecting...";
+
+
+
+
+                    document
+                    .getElementById("registerForm")
+                    .reset();
+
+
+
+
+                    setTimeout(
+                        function(){
+
+
+                            window.location.href =
+                                "/login";
+
+
+                        },
+                        1500
+                    );
+
+
+
+                }
+
+
+
+                else {
+
+
+
+                    message.style.color =
+                        "#dc2626";
+
+
+
+                    if(Array.isArray(data.detail)){
+
+
+                        message.textContent =
+                            data.detail
+                            .map(
+                                error =>
+                                error.msg
+                            )
+                            .join(", ");
+
+
+                    }
+
+
+                    else {
+
+
+                        message.textContent =
+                            data.detail ||
+                            "Registration failed.";
+
+
+                    }
+
+
+                }
+
+
+
+            }
+
+
+
+            catch(error){
+
+
+
+                console.error(
+                    "Registration Error:",
+                    error
+                );
+
+
+
+                message.style.color =
+                    "#dc2626";
+
+
+
+                message.textContent =
+                    "Unable to connect to server.";
+
+
+            }
+
+
+
+        }
+
+    );
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
