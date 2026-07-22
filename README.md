@@ -4,22 +4,22 @@ A secure Login Authentication System built with **FastAPI**, **MySQL**, **JWT Au
 
 ---
 
-## 🚀 Features
+## Features
 
-- 👤 User Registration
-- 🔑 Secure User Login
-- 🔒 JWT Authentication
-- 🔐 Password Hashing using bcrypt
-- 🛡️ Role-Based Access Control (Admin/User)
-- 📋 Protected Routes
-- 🎨 Responsive UI
-- ⚡ FastAPI Backend
-- 🗄️ MySQL Database Integration
-- 📖 Interactive API Documentation (Swagger UI)
+- User Registration
+- Secure User Login
+- JWT Authentication
+- Password Hashing using bcrypt
+- Role-Based Access Control (Admin/User)
+- Protected Routes
+- Responsive UI
+- FastAPI Backend
+- MySQL Database Integration
+- Interactive API Documentation (Swagger UI)
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 ### Backend
 - Python
@@ -37,7 +37,7 @@ A secure Login Authentication System built with **FastAPI**, **MySQL**, **JWT Au
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 Login_Authentication/
@@ -58,7 +58,7 @@ Login_Authentication/
 
 ---
 
-## ⚙️ Installation
+## Installation
 
 ### Clone Repository
 
@@ -100,7 +100,7 @@ pip install -r requirements.txt
 
 ---
 
-## ▶️ Run the Application
+## Run the Application
 
 ```bash
 uvicorn main:app --reload
@@ -126,15 +126,15 @@ http://127.0.0.1:8000/redoc
 
 ---
 
-## 👥 User Roles
+## User Roles
 
-### Normal User
+## Normal User
 
 - Register
 - Login
 - Access protected pages
 
-### Admin
+## Admin
 
 - Login
 - Access admin-only features
@@ -142,7 +142,7 @@ http://127.0.0.1:8000/redoc
 
 ---
 
-## 🔐 Authentication
+## Authentication
 
 - JWT Token Authentication
 - Secure Password Hashing (bcrypt)
@@ -151,37 +151,29 @@ http://127.0.0.1:8000/redoc
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 
-Add screenshots of:
-
-- Login Page
 - Registration Page
+  <img width="1920" height="877" alt="image" src="https://github.com/user-attachments/assets/fce85043-5480-456b-84df-34659be54793" />
+  
+- Login Page
+  <img width="1917" height="857" alt="image" src="https://github.com/user-attachments/assets/c071d42b-6ca1-4955-a570-3404831793bc" />
+  
 - Dashboard
+  <img width="1869" height="871" alt="image" src="https://github.com/user-attachments/assets/2d1dd7aa-1a3a-4da2-8cd4-3100c08657f4" />
+  <img width="1887" height="869" alt="image" src="https://github.com/user-attachments/assets/1f194284-a073-406c-bd3d-fccd6314c112" />
+  
 - Swagger API Documentation
+  <img width="1885" height="817" alt="image" src="https://github.com/user-attachments/assets/14effdf7-a8e0-4cc0-85d1-4d5c62ea3167" />
+  <img width="1889" height="727" alt="image" src="https://github.com/user-attachments/assets/0b94ad1f-3e77-4b0d-9546-0cd47872ccc9" />
 
 ---
 
-## 📌 Future Enhancements
-
-- Forgot Password
-- Email Verification
-- Password Reset
-- User Profile
-- Dark Mode
-- OAuth Login (Google/GitHub)
-
----
-
-## 👨‍💻 Author
+## Author
 
 **Udhayaprabha S**
 
 GitHub:
 https://github.com/Udhayaprabhas2904
 
----
 
-## ⭐ Support
-
-If you found this project helpful, please consider giving it a ⭐ on GitHub!
